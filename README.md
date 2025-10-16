@@ -1,50 +1,331 @@
-# Welcome to your Expo app 👋
+# Districtly 🎟️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A sleek, modern, fully functional **movie ticket booking** application built with **React Native (Expo)** and **Supabase**. Districtly showcases a complete end-to-end mobile experience—from browsing movies to selecting seats and booking tickets—with a robust architecture and a seamless, dark-mode-first UI.
 
-## Get started
+<p align="center">
+  <em>Proof-of-concept for full-stack mobile development with production-quality patterns.</em>
+</p>
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## ✨ App Demo
 
-2. Start the app
+> _(Optional)_ Add a GIF showcasing the main user flow: browsing, logging in, selecting a showtime, picking seats, booking, and viewing the ticket.
 
-   ```bash
-   npx expo start
-   ```
+- `docs/demo/main-flow.gif` ← place your GIF here and embed:
+  ```md
+  ![Districtly demo](docs/demo/main-flow.gif)
+  ```
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## ✨ Core Features
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Dynamic Movie Listings**  
+  Home screen fetches **Now Showing** and **Coming Soon** from a live database.
 
-## Get a fresh project
+- **Live Search (Debounced)**  
+  Fast, efficient search for movies as you type.
 
-When you're ready, run:
+- **Full User Authentication**  
+  Users can **sign up** and **log in** via **Supabase Auth**.
+
+- **Persistent Sessions**  
+  Sessions stored securely via **Expo SecureStore**.
+
+- **Protected Routes**  
+  Routes like **My Tickets** and **Profile** guard unauthenticated access.
+
+- **Interactive Seat Selection**  
+  Intuitive seat map with screen, aisles, and live availability.
+
+- **Real-time Seat Availability**  
+  Already-booked seats are fetched and disabled per showtime.
+
+- **Booking Confirmation**  
+  A clear success modal with guidance to view tickets.
+
+- **Personalized “My Tickets”**  
+  Logged-in users can view all their bookings with movie and showtime details.
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend**
+
+- Framework: **React Native** with **Expo**
+- Language: **TypeScript**
+- Navigation: **Expo Router** (file-based)
+- State: **React Context API**
+- UI: **Dark Mode First** with custom styles
+
+**Backend (BaaS)**
+
+- Provider: **Supabase**
+- Database: **PostgreSQL**
+- Auth: **Supabase Auth**
+- APIs: **Auto-generated** via Supabase
+
+---
+
+## 📁 Project Structure
 
 ```bash
-npm run reset-project
+DISTRICTLY/
+├─ .expo/
+├─ .vscode/
+├─ app/
+│  ├─ (tabs)/
+│  │  ├─ _layout.tsx
+│  │  ├─ explore.tsx
+│  │  ├─ index.tsx
+│  │  ├─ profile.tsx
+│  │  └─ tickets.tsx
+│  ├─ details/
+│  │  └─ [id].tsx
+│  ├─ select-seats/
+│  │  └─ [id].tsx
+│  ├─ _layout.tsx
+│  ├─ login.tsx
+│  ├─ modal.tsx
+│  └─ signup.tsx
+├─ assets/
+│  └─ images/
+│     ├─ android-icon-background.png
+│     ├─ android-icon-foreground.png
+│     ├─ android-icon-monochrome.png
+│     ├─ favicon.png
+│     ├─ icon.png
+│     ├─ partial-react-logo.png
+│     ├─ react-logo.png
+│     ├─ react-logo@2x.png
+│     ├─ react-logo@3x.png
+│     └─ splash-icon.png
+├─ components/
+│  └─ ui/
+│     ├─ BookingCard.tsx
+│     ├─ external-link.tsx
+│     ├─ haptic-tab.tsx
+│     ├─ hello-wave.tsx
+│     ├─ MovieCard.tsx
+│     ├─ MovieList.tsx
+│     ├─ parallax-scroll-view.tsx
+│     ├─ showtimeList.tsx
+│     ├─ themed-text.tsx
+│     └─ themed-view.tsx
+├─ constants/
+│  ├─ MockData.ts
+│  ├─ theme.ts
+│  └─ Types.ts
+├─ hooks/
+│  ├─ use-color-scheme.ts
+│  ├─ use-color-scheme.web.ts
+│  └─ use-theme-color.ts
+├─ lib/
+│  ├─ AuthContext.tsx
+│  └─ supabase.ts
+├─ navigation/               # (reserved for navigation helpers)
+├─ node_modules/
+├─ screens/                  # (reserved for legacy/single-screen comps)
+├─ scripts/
+├─ .gitignore
+├─ app.json
+├─ eslint.config.js
+├─ expo-env.d.ts
+├─ package.json
+├─ package-lock.json
+├─ README.md
+└─ tsconfig.json
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+> _Note:_ Paths are suggestions; align them with your actual repo as needed.
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## 🚀 Getting Started
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Prerequisites
 
-## Join the community
+- **Node.js** (LTS recommended)
+- **Expo Go** on iOS/Android
+- A **Supabase** project
 
-Join our community of developers creating universal apps.
+### 1) Clone & Install
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+git clone https://github.com/your-username/districtly.git
+cd districtly
+npm install
+```
+
+### 2) Supabase Setup
+
+1. Create a **new Supabase project**.
+2. Open **SQL Editor** and run the contents of:  
+   `scripts/database_setup.sql`
+3. In Supabase **Settings → API**, copy:
+   - **Project URL**
+   - **anon key**
+4. Update credentials in `lib/supabase.ts`:
+
+   ```ts
+   // lib/supabase.ts
+   import { createClient } from "@supabase/supabase-js";
+
+   const SUPABASE_URL = "https://YOUR-PROJECT-URL.supabase.co";
+   const SUPABASE_ANON_KEY = "YOUR-ANON-KEY";
+
+   export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+   ```
+
+### 3) Run the App
+
+```bash
+npx expo start --clear
+```
+
+Scan the QR with **Expo Go** on your device.
+
+---
+
+## 🗃️ Database Overview
+
+> See `scripts/database_setup.sql` for exact DDL and RLS. A typical structure:
+
+- **movies**  
+  `id, title, description, poster_url, release_date, rating, genres[]`
+- **showtimes**  
+  `id, movie_id, starts_at, auditorium`
+- **seats**  
+  `id, auditorium, row, number`
+- **bookings**  
+  `id, user_id, showtime_id, created_at`
+- **booked_seats**  
+  `id, booking_id, seat_id`
+
+**Policies (RLS)**
+
+- Users can select/read available seats.
+- Users can only read **their own** bookings and tickets.
+- Inserts to `bookings` validate seat availability with database constraints/transactions.
+
+---
+
+## 🔐 Auth & Session
+
+- **Supabase Auth** handles sign up / sign in.
+- Sessions are **persisted securely** via **Expo SecureStore**.
+- **Protected routes** redirect unauthenticated users to login.
+
+---
+
+## 🧠 Key UX Flows
+
+**Seat Selection**
+
+- Seat grid renders from `seats` by auditorium.
+- For a given `showtimeId`:
+  - Fetch `booked_seats` → disable those seats.
+  - Locally track selected seats → allow toggling.
+  - Confirm → transaction creates booking + seat locks.
+- Success modal → deep-link to **My Tickets**.
+
+**Search**
+
+- Debounced input (e.g., `300–400ms`).
+- Server-side filtering on movie `title`/`genres`.
+
+---
+
+## ⚙️ Scripts
+
+Common NPM scripts (add or adjust in `package.json`):
+
+```json
+{
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write ."
+  }
+}
+```
+
+---
+
+## 🧭 Roadmap
+
+### Tier 1: High-Impact User Features
+
+- **Payment Gateway Integration** (Stripe/Razorpay)
+- **Real Image Assets** via **Supabase Storage**
+- **Push Notifications** (Expo Notifications) for confirmations/reminders
+
+### Tier 2: UX Enhancements
+
+- **Advanced User Profiles** (history, preferences, profile management)
+- **Animations & Transitions** with `react-native-reanimated`
+- **Filtering & Sorting** by genre, rating, release date
+
+### Tier 3: Technical & Architecture
+
+- **Offline Support** (e.g., WatermelonDB)
+- **CI/CD** with GitHub Actions + EAS
+- **Comprehensive Testing**
+  - Unit/UI: React Native Testing Library
+  - E2E: Detox / Maestro
+
+---
+
+## 🧪 Testing (Suggested)
+
+- **Unit & Integration:** React Native Testing Library
+- **E2E:** Detox or Maestro
+- **Mocking:** MSW (for REST) or Supabase local test instance
+
+---
+
+## 🩺 Troubleshooting
+
+- **Stuck on splash / blank screen:**  
+  Clear cache: `npx expo start --clear`
+- **Auth not persisting:**  
+  Verify SecureStore permissions & Supabase session config.
+- **Seat availability not updating:**  
+  Ensure transaction and constraints in `scripts/database_setup.sql` are applied.
+- **Network issues on device:**  
+  Use the **same Wi-Fi** as your dev machine or try **Tunnel** mode in Expo.
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repo
+2. Create a feature branch: `git checkout -b feat/amazing-thing`
+3. Commit changes: `git commit -m "feat: add amazing thing"`
+4. Push branch: `git push origin feat/amazing-thing`
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+Add your preferred license (e.g., MIT) in `LICENSE`.
+
+---
+
+## 🙏 Acknowledgments
+
+- **Expo**, **React Native**, **Supabase** communities
+- Everyone building delightful mobile experiences
+
+---
+
+## 📬 Contact
+
+- Project Maintainer: Vaideek Patel
+- Email: vaideekpatel09@gmail.com
