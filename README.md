@@ -8,17 +8,6 @@ A sleek, modern, fully functional **movie ticket booking** application built wit
 
 ---
 
-## ✨ App Demo
-
-> _(Optional)_ Add a GIF showcasing the main user flow: browsing, logging in, selecting a showtime, picking seats, booking, and viewing the ticket.
-
-- `docs/demo/main-flow.gif` ← place your GIF here and embed:
-  ```md
-  ![Districtly demo](docs/demo/main-flow.gif)
-  ```
-
----
-
 ## ✨ Core Features
 
 - **Dynamic Movie Listings**  
@@ -138,9 +127,6 @@ DISTRICTLY/
 ├─ README.md
 └─ tsconfig.json
 ```
-
-> _Note:_ Paths are suggestions; align them with your actual repo as needed.
-
 ---
 
 ## 🚀 Getting Started
@@ -309,12 +295,6 @@ Common NPM scripts (add or adjust in `package.json`):
 3. Commit changes: `git commit -m "feat: add amazing thing"`
 4. Push branch: `git push origin feat/amazing-thing`
 5. Open a Pull Request
-
----
-
-## 📄 License
-
-Add your preferred license (e.g., MIT) in `LICENSE`.
 
 ---
 
